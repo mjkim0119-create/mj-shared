@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쓰기 돌아보기</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap">
+<style>
+:root{--ink:#191919;--sub:#555;--bg:#f6f4fb;--card:#fff;--blue:#257de0;--orange:#f47230;--violet:#6a4ce2;--aqua:#00b894;--yellow:#f2a600;--pink:#ee7fac;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Nanum Gothic","Apple SD Gothic Neo",sans-serif;font-size:19px;line-height:1.6;color:var(--ink);word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 24px 60px}
+.hero{background:linear-gradient(120deg,#6a4ce2,#257de0 60%,#00b894);color:#fff;border-radius:22px;padding:30px 36px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;padding:3px 14px;font-size:15px;font-weight:700}
+.hero h1{font-size:40px;line-height:1.25;margin:10px 0 6px;font-weight:800}
+.hero .tq{font-size:21px;font-weight:700}
+.hero .tq small{display:block;font-size:17px;font-weight:400;opacity:.95}
+.intro{margin:18px 4px 0;font-size:19px}
+section{background:var(--card);border-radius:20px;padding:24px 28px;margin-top:22px;box-shadow:0 2px 0 rgba(0,0,0,.04)}
+h2{font-size:28px;margin:0 0 14px;display:flex;align-items:center;gap:12px}
+h2 .k{display:inline-flex;width:44px;height:44px;border-radius:12px;color:#fff;align-items:center;justify-content:center;font-size:24px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.st{border-radius:16px;padding:16px 16px 14px;font-size:17px;line-height:1.55;border:3px solid}
+.st .t{font-size:21px;font-weight:800;margin-bottom:6px}
+.st .why{margin-top:10px;font-weight:800;border-radius:10px;padding:6px 10px;font-size:16px}
+.s1{border-color:#a9cdf5;background:#eef5fe} .s1 .why{background:#d6e7fb}
+.s2{border-color:#f7b48f;background:#fff3ec} .s2 .why{background:#fde0cf}
+.s3{border-color:#7fdcc8;background:#eafaf6} .s3 .why{background:#c9f1e7}
+.s4{border-color:#b6a8f1;background:#f2effd} .s4 .why{background:#e1dbfb}
+.small{font-size:16px;color:var(--sub);margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rule{border-radius:14px;padding:14px 16px;background:#f7f7fb;font-size:17px;line-height:1.5}
+.rule b{display:block;font-size:19px;margin-bottom:2px}
+.rule .ic{font-size:26px;line-height:1}
+.ex{border-radius:16px;background:#fffaf0;border:3px solid #f2a600;padding:16px 18px;font-size:17px;line-height:1.65}
+.ex .h{font-weight:800;font-size:19px;margin-bottom:6px}
+.ex .s{font-family:Georgia,serif;font-size:18px;background:#fff;border-radius:8px;padding:4px 10px;display:block;margin:2px 0 8px}
+.ex .bad{background:#ffd9c9;border-radius:4px;padding:0 4px;font-weight:700}
+.ex del{text-decoration:line-through 3px #ec4647}
+.ex .lab{font-weight:800;font-size:15px}
+.fig{border-radius:16px;background:#fafafa;border:1px solid #e6e6ee;padding:16px 18px}
+.fig .ft{font-size:21px;font-weight:800}
+.fig .fs{font-size:15px;color:var(--sub);margin-bottom:4px}
+.fig .msg{font-size:18px;font-weight:800;margin-top:6px;border-radius:10px;padding:8px 12px;background:#eef5fe}
+.lg{display:flex;flex-wrap:wrap;gap:18px;font-size:16px;margin:4px 0 6px}
+.lg span{display:flex;align-items:center;gap:7px}
+.lg i{display:inline-block;width:18px;height:14px;border-radius:3px}
+.bar:hover path,.bar:hover rect:not([fill=transparent]){opacity:.8}
+.think{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.th{border-radius:16px;padding:16px 18px;color:var(--ink);font-size:17px;line-height:1.6}
+.th b{display:block;font-size:20px;margin-bottom:6px}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qq{border-radius:16px;padding:18px 20px;font-size:20px;font-weight:700;line-height:1.5;display:flex;gap:12px;background:#fff;border:3px dashed}
+.qq .n{flex:none;width:40px;height:40px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.fn{font-size:15px;color:var(--sub);margin-top:16px}
+@media (max-width:820px){.steps,.think{grid-template-columns:1fr 1fr}.two,.q,.rules{grid-template-columns:1fr}.hero h1{font-size:30px}}
+@media (max-width:520px){.steps,.think{grid-template-columns:1fr}}
+</style><style>
+.how{font-size:17px;color:var(--sub);margin:0 0 12px}
+.q{align-items:start}
+.qq{position:relative;display:block;padding:0;border-color:var(--c);transition:box-shadow .15s}
+.qq .qh{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:18px 20px;font-size:20px;font-weight:700;line-height:1.5}
+.qq .qh:focus-visible{outline:3px solid var(--c);outline-offset:-3px;border-radius:13px}
+.qq .n{background:var(--c)}
+.qq .qt{flex:1}
+.qq .ok{display:none;flex:none;font-size:14px;font-weight:800;color:#fff;background:var(--c);border-radius:20px;padding:3px 10px;position:absolute;top:-13px;right:16px}
+.qq.done{border-style:solid;background:color-mix(in srgb,var(--c) 7%,#fff)}
+.qq.done .ok{display:inline-block}
+.qq.open{grid-column:1/-1;border-style:solid;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.qa{display:none;padding:0 20px 18px}
+.qq.open .qa{display:block}
+.qa textarea,.who input,.who select{width:100%;box-sizing:border-box;font:inherit;font-size:18px;border:2px solid #ddd;border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink)}
+.qa textarea{resize:vertical;min-height:120px;line-height:1.6}
+.qa textarea:focus,.who input:focus,.who select:focus{outline:none;border-color:var(--c,var(--pink))}
+.btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btns button{font:inherit;font-size:17px;font-weight:800;border-radius:12px;padding:12px 18px;cursor:pointer;flex:1;min-width:150px}
+.b-other{background:#fff;border:2px solid var(--c,#999);color:var(--ink)}
+.b-send{background:var(--c,var(--pink));border:2px solid var(--c,var(--pink));color:#fff}
+.who{margin-top:16px;border-radius:16px;padding:18px 20px;background:#fff;border:3px solid var(--pink);--c:var(--pink)}
+.who>b{font-size:19px}
+.wrow{display:grid;grid-template-columns:1.2fr 1fr 1.6fr;gap:10px;margin-top:12px}
+.wsum{font-size:16px;color:var(--sub);margin-top:10px}
+.wmsg{font-size:16px;margin-top:10px;color:#c0392b;font-weight:700}
+.thanks{margin-top:16px;border-radius:16px;padding:22px;background:linear-gradient(135deg,#fff0f6,#eef5fe);text-align:center;--c:var(--pink)}
+.thanks span{font-size:42px;display:block}.thanks b{font-size:22px}.thanks p{font-size:17px;color:var(--sub)}
+.thanks button{font:inherit;font-size:17px;font-weight:800;border-radius:12px;padding:12px 18px;cursor:pointer}
+@media (max-width:520px){.wrow{grid-template-columns:1fr 1fr}.wrow #w-name{grid-column:1/-1}}
+</style></head>
+<body><div class="wrap">
+
+<div class="hero">
+ <span class="tag">Lesson 8 축제 초대 글 쓰기 돌아보기</span>
+ <h1>연습 세 번과 AI 피드백,<br>우리 글은 어떻게 달라졌을까?</h1>
+ <div class="tq">Today's Question: How did practice and feedback change our writing?<small>(연습과 피드백은 우리 글을 어떻게 바꿨을까?)</small></div>
+</div>
+<p class="intro">여러분이 연습 세 번 동안 올린 글 사진과 AI 피드백, 그리고 실전 평가지를 선생님이 모아서 살펴봤어요. 무엇이 달라졌는지 함께 보고, 여러분 생각을 들려주세요.</p>
+
+<section>
+ <h2><span class="k" style="background:var(--blue)">A</span>왜 연습을 세 번 했을까?</h2>
+ <div class="steps">
+  <div class="st s1"><div class="t">연습1 함께 쓰기</div>퀘벡 축제 글을 선생님과 함께 써 보고 AI 피드백을 처음 받아 봤어요.<div class="why">길을 함께 익히려고</div></div>
+  <div class="st s2"><div class="t">연습2 혼자 쓰기</div>리우 카니발 글을 설명 없이 실전처럼 혼자 썼어요.<div class="why">내가 어디서 막히는지 알려고</div></div>
+  <div class="st s3"><div class="t">연습3 팁 먼저</div>친구들이 자주 막힌 곳과 문장 쓰는 팁을 먼저 듣고 보령 머드축제 글을 썼어요.<div class="why">막힌 곳을 미리 알고 쓰려고</div></div>
+  <div class="st s4"><div class="t">실전</div>처음 보는 축제로, AI 없이 혼자 썼어요.<div class="why">혼자 힘으로 해내려고</div></div>
+ </div>
+ <p class="small">연습마다 AI 피드백을 받고 고쳐 쓴 뒤, 반 전체가 함께 피드백을 나눴어요.</p>
+</section>
+
+<section>
+ <h2><span class="k" style="background:var(--orange)">B</span>왜 AI 피드백을 받았을까?</h2>
+ <div class="two">
+  <div class="rules">
+   <div class="rule"><span class="ic">⚡</span><b>바로 받을 수 있어요</b>선생님 혼자서는 200명이 넘는 글을 그 자리에서 다 봐 줄 수 없어요.</div>
+   <div class="rule"><span class="ic">☝️</span><b>고칠 점은 하나만</b>한 번에 하나씩 고쳐야 내 것이 되니까요.</div>
+   <div class="rule"><span class="ic">🔍</span><b>답은 주지 않아요</b>어디를 볼지만 알려 주고, 고치는 건 여러분 몫이에요.</div>
+   <div class="rule"><span class="ic">🙅</span><b>점수는 주지 않아요</b>채점은 선생님이 해요.</div>
+  </div>
+  <div class="ex"><div class="h">이렇게 고친 친구가 있어요</div>
+   <span class="lab">처음 쓴 글</span><span class="s">the festival that people called <span class="bad">it</span> the world's biggest carnival</span>
+   <span class="lab">AI의 고칠 점</span><br>that 뒤에 called의 목적어 역할을 하는 말이 이미 있어요. called 뒤에 it을 또 쓰면 안 되니 관계대명사 자리를 다시 확인해 보세요.
+   <span class="lab" style="display:block;margin-top:8px">고친 글</span><span class="s">the festival that people called <del>it</del> the world's biggest carnival</span>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2><span class="k" style="background:var(--aqua)">C</span>결과는 어땠을까?</h2>
+ <div class="two">
+  <div class="fig"><div class="ft">① 가장 어려웠던 관계대명사</div><div class="fs">목적격 관계대명사를 바르게 쓴 친구 비율 (연습 세 번과 실전을 모두 한 106명)</div>
+   <div class="lg"><span><i style="background:#a9cdf5"></i>혼자 쓴 초안</span><span><i style="background:#257de0"></i>AI 피드백 후</span><span><i style="background:#6a4ce2"></i>실전(AI 없음)</span></div><svg viewBox="0 0 460 230" width="100%" role="img"><g class="bar"><title>연습2 초안: 45%</title><rect x="19.8" y="26" width="65.3" height="204.0" fill="transparent"/><path d="M25.8,184 V116.9 Q25.8,112.9 29.8,112.9 H75.0 Q79.0,112.9 79.0,116.9 V184" fill="#a9cdf5"/></g><text x="52.4" y="105.9" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">45%</text><text x="52.4" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">연습2</text><text x="52.4" y="219.0" text-anchor="middle" font-size="13.5" fill="#191919">초안</text><g class="bar"><title>연습2 AI 피드백 후: 58%</title><rect x="108.6" y="26" width="65.3" height="204.0" fill="transparent"/><path d="M114.6,184 V96.4 Q114.6,92.4 118.6,92.4 H163.8 Q167.8,92.4 167.8,96.4 V184" fill="#257de0"/></g><text x="141.2" y="85.4" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">58%</text><text x="141.2" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">연습2</text><text x="141.2" y="219.0" text-anchor="middle" font-size="13.5" fill="#191919">AI 피드백 후</text><g class="bar"><title>연습3 초안: 66%</title><rect x="197.4" y="26" width="65.3" height="204.0" fill="transparent"/><path d="M203.4,184 V83.7 Q203.4,79.7 207.4,79.7 H252.6 Q256.6,79.7 256.6,83.7 V184" fill="#a9cdf5"/></g><text x="230.0" y="72.7" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">66%</text><text x="230.0" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">연습3</text><text x="230.0" y="219.0" text-anchor="middle" font-size="13.5" fill="#191919">초안</text><g class="bar"><title>연습3 AI 피드백 후: 71%</title><rect x="286.2" y="26" width="65.3" height="204.0" fill="transparent"/><path d="M292.2,184 V75.8 Q292.2,71.8 296.2,71.8 H341.4 Q345.4,71.8 345.4,75.8 V184" fill="#257de0"/></g><text x="318.8" y="64.8" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">71%</text><text x="318.8" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">연습3</text><text x="318.8" y="219.0" text-anchor="middle" font-size="13.5" fill="#191919">AI 피드백 후</text><g class="bar"><title>실전: 77%</title><rect x="375.0" y="26" width="65.3" height="204.0" fill="transparent"/><path d="M381.0,184 V66.3 Q381.0,62.3 385.0,62.3 H430.2 Q434.2,62.3 434.2,66.3 V184" fill="#6a4ce2"/></g><text x="407.6" y="55.3" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">77%</text><text x="407.6" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">실전</text><line x1="8" y1="184" x2="452" y2="184" stroke="#8a8a8a" stroke-width="1"/></svg>
+   <div class="msg">혼자 쓴 초안 45%에서 실전 77%까지 올랐어요.</div></div>
+  <div class="fig"><div class="ft">② 실전 점수 (30점 만점)</div><div class="fs">실전을 본 190명</div>
+   <div class="lg"><span>&nbsp;</span></div><svg viewBox="0 0 460 230" width="100%" role="img"><g class="bar"><title>19점 이하: 29명</title><rect x="19.8" y="26" width="65.3" height="204.0" fill="transparent"/><path d="M25.8,184 V130.7 Q25.8,126.7 29.8,126.7 H75.0 Q79.0,126.7 79.0,130.7 V184" fill="#a9cdf5"/></g><text x="52.4" y="119.7" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">29명</text><text x="52.4" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">19점 이하</text><g class="bar"><title>20~23점: 17명</title><rect x="108.6" y="26" width="65.3" height="204.0" fill="transparent"/><path d="M114.6,184 V154.4 Q114.6,150.4 118.6,150.4 H163.8 Q167.8,150.4 167.8,154.4 V184" fill="#a9cdf5"/></g><text x="141.2" y="143.4" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">17명</text><text x="141.2" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">20~23점</text><g class="bar"><title>24~26점: 20명</title><rect x="197.4" y="26" width="65.3" height="204.0" fill="transparent"/><path d="M203.4,184 V148.5 Q203.4,144.5 207.4,144.5 H252.6 Q256.6,144.5 256.6,148.5 V184" fill="#a9cdf5"/></g><text x="230.0" y="137.5" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">20명</text><text x="230.0" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">24~26점</text><g class="bar"><title>27~29점: 75명</title><rect x="286.2" y="26" width="65.3" height="204.0" fill="transparent"/><path d="M292.2,184 V39.9 Q292.2,35.9 296.2,35.9 H341.4 Q345.4,35.9 345.4,39.9 V184" fill="#257de0"/></g><text x="318.8" y="28.9" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">75명</text><text x="318.8" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">27~29점</text><g class="bar"><title>30점: 49명</title><rect x="375.0" y="26" width="65.3" height="204.0" fill="transparent"/><path d="M381.0,184 V91.2 Q381.0,87.2 385.0,87.2 H430.2 Q434.2,87.2 434.2,91.2 V184" fill="#257de0"/></g><text x="407.6" y="80.2" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">49명</text><text x="407.6" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">30점</text><line x1="8" y1="184" x2="452" y2="184" stroke="#8a8a8a" stroke-width="1"/></svg>
+   <div class="msg">27점 이상이 124명, 셋 중 두 명꼴이에요.</div></div>
+ </div>
+ <div class="two" style="margin-top:18px">
+  <div class="fig"><div class="ft">③ 연습을 끝까지 한 친구들</div><div class="fs">실전에서 27점 이상을 받은 친구 비율 (106명과 84명)</div>
+   <svg viewBox="0 0 420 230" width="100%" role="img"><g class="bar"><title>연습 세 번을 AI 피드백까지 한 친구: 81%</title><rect x="68.0" y="26" width="82.0" height="204.0" fill="transparent"/><path d="M74.0,184 V60.0 Q74.0,56.0 78.0,56.0 H140.0 Q144.0,56.0 144.0,60.0 V184" fill="#257de0"/></g><text x="109.0" y="49.0" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">81%</text><text x="109.0" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">연습 세 번을</text><text x="109.0" y="219.0" text-anchor="middle" font-size="13.5" fill="#191919">AI 피드백까지 한 친구</text><g class="bar"><title>그렇지 않은 친구: 45%</title><rect x="270.0" y="26" width="82.0" height="204.0" fill="transparent"/><path d="M276.0,184 V116.9 Q276.0,112.9 280.0,112.9 H342.0 Q346.0,112.9 346.0,116.9 V184" fill="#f47230"/></g><text x="311.0" y="105.9" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">45%</text><text x="311.0" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">그렇지 않은</text><text x="311.0" y="219.0" text-anchor="middle" font-size="13.5" fill="#191919">친구</text><line x1="8" y1="184" x2="412" y2="184" stroke="#8a8a8a" stroke-width="1"/></svg>
+   <div class="msg" style="background:#fff3ec">원래 열심히 하는 친구들이라 그랬을 수도 있어요. 그래도 차이가 꽤 커요.</div></div>
+  <div class="fig"><div class="ft">④ 틀리게 고쳐도 괜찮아요</div><div class="fs">AI가 짚은 형식을 다음 연습 초안에서 바르게 쓴 비율</div>
+   <svg viewBox="0 0 420 230" width="100%" role="img"><g class="bar"><title>바르게 고쳤을 때: 88%</title><rect x="34.3" y="26" width="82.0" height="204.0" fill="transparent"/><path d="M40.3,184 V49.0 Q40.3,45.0 44.3,45.0 H106.3 Q110.3,45.0 110.3,49.0 V184" fill="#257de0"/></g><text x="75.3" y="38.0" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">88%</text><text x="75.3" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">바르게</text><text x="75.3" y="219.0" text-anchor="middle" font-size="13.5" fill="#191919">고쳤을 때</text><g class="bar"><title>틀리게라도 고쳤을 때: 73%</title><rect x="169.0" y="26" width="82.0" height="204.0" fill="transparent"/><path d="M175.0,184 V72.7 Q175.0,68.7 179.0,68.7 H241.0 Q245.0,68.7 245.0,72.7 V184" fill="#f47230"/></g><text x="210.0" y="61.7" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">73%</text><text x="210.0" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">틀리게라도</text><text x="210.0" y="219.0" text-anchor="middle" font-size="13.5" fill="#191919">고쳤을 때</text><g class="bar"><title>손대지 않았을 때: 56%</title><rect x="303.7" y="26" width="82.0" height="204.0" fill="transparent"/><path d="M309.7,184 V99.5 Q309.7,95.5 313.7,95.5 H375.7 Q379.7,95.5 379.7,99.5 V184" fill="#c9c9c9"/></g><text x="344.7" y="88.5" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">56%</text><text x="344.7" y="203.0" text-anchor="middle" font-size="13.5" fill="#191919">손대지</text><text x="344.7" y="219.0" text-anchor="middle" font-size="13.5" fill="#191919">않았을 때</text><line x1="8" y1="184" x2="412" y2="184" stroke="#8a8a8a" stroke-width="1"/></svg>
+   <div class="msg" style="background:#fff3ec">틀리게라도 고쳐 본 친구가 그냥 둔 친구보다 다음에 더 많이 바르게 썼어요.</div></div>
+ </div>
+ <div class="fig" style="margin-top:18px"><div class="ft">⑤ AI 피드백을 받고 어떻게 고쳤을까?</div><div class="fs">다시 올린 글에서 AI가 짚은 곳을 어떻게 했는지</div>
+  <div class="lg"><span><i style="background:#257de0"></i>바르게 고침</span><span><i style="background:#f47230"></i>틀리게 고침</span><span><i style="background:#c9c9c9"></i>그대로 둠</span></div><svg viewBox="0 0 900 128" width="100%" role="img"><text x="0" y="33.0" font-size="17" font-weight="800" fill="#191919">고칠 점(한 가지)</text><g class="bar"><title>고칠 점(한 가지) 바르게 고침: 47%</title><rect x="170.0" y="4" width="344.6" height="46" rx="4" fill="#257de0"/></g><text x="342.3" y="33.0" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">47%</text><g class="bar"><title>고칠 점(한 가지) 틀리게 고침: 29%</title><rect x="516.6" y="4" width="211.8" height="46" rx="4" fill="#f47230"/></g><text x="622.5" y="33.0" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">29%</text><g class="bar"><title>고칠 점(한 가지) 그대로 둠: 23%</title><rect x="730.4" y="4" width="167.6" height="46" rx="4" fill="#c9c9c9"/></g><text x="814.2" y="33.0" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">23%</text><text x="0" y="97.0" font-size="17" font-weight="800" fill="#191919">더 확인해 볼 것</text><g class="bar"><title>더 확인해 볼 것 바르게 고침: 31%</title><rect x="170.0" y="68" width="226.6" height="46" rx="4" fill="#257de0"/></g><text x="283.3" y="97.0" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">31%</text><g class="bar"><title>더 확인해 볼 것 틀리게 고침: 21%</title><rect x="398.6" y="68" width="152.8" height="46" rx="4" fill="#f47230"/></g><text x="475.0" y="97.0" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">21%</text><g class="bar"><title>더 확인해 볼 것 그대로 둠: 47%</title><rect x="553.4" y="68" width="344.6" height="46" rx="4" fill="#c9c9c9"/></g><text x="725.7" y="97.0" text-anchor="middle" font-size="17" font-weight="800" fill="#191919">47%</text></svg>
+  <div class="msg">고칠 점 한 가지는 대부분 손을 댔어요. 더 확인해 볼 것은 절반쯤 그대로 남았어요.</div></div>
+</section>
+
+<section>
+ <h2><span class="k" style="background:var(--violet)">D</span>선생님은 이렇게 생각해요</h2>
+ <div class="think">
+  <div class="th" style="background:#fff3ec"><b>틀리게 고친 것도<br>헛수고가 아니에요</b>고민하고 직접 써 봤다는 뜻이에요. 그 경험이 반 전체 피드백 시간에 더 귀 기울이게 했을 수도 있어요.</div>
+  <div class="th" style="background:#eef5fe"><b>AI 피드백은<br>어려운 곳을 알려 주는 신호</b>어려운 걸 알았다면 그 다음이 중요해요. 반 전체 피드백, 친구, 선생님에게 꼭 물어보세요.</div>
+  <div class="th" style="background:#eafaf6"><b>이 숫자에 없는<br>친구들도 있어요</b>사진을 올리지 않았거나 다시 고치지 않은 친구들의 까닭이 궁금해요. 혼나는 게 아니니 솔직하게 알려 주세요.</div>
+ </div>
+</section>
+
+<section>
+ <h2><span class="k" style="background:var(--pink)">E</span>여러분 생각은?</h2>
+ <p class="how">질문을 누르면 답을 쓸 수 있어요. 하나만 답해도 괜찮고, 여러 개 답한 뒤 한꺼번에 제출해도 돼요.</p>
+<div class="q"><div class="qq" data-i="1" style="--c:var(--blue)">
+  <button class="qh" type="button"><span class="n">1</span><span class="qt">위 결과 중에서 가장 눈에 띈 것은 무엇이고, 왜 그렇게 생각하나요?</span><span class="ok">✓ 답함</span></button>
+  <div class="qa"><textarea rows="4" placeholder="여기에 생각을 써 주세요. 한국어로 써도 좋아요."></textarea>
+   <div class="btns"><button type="button" class="b-other">다른 질문 답하기</button><button type="button" class="b-send">제출하기</button></div></div>
+ </div><div class="qq" data-i="2" style="--c:var(--orange)">
+  <button class="qh" type="button"><span class="n">2</span><span class="qt">AI 피드백을 받고 고친 경험 하나를 떠올려 보세요. 틀리게 고쳤어도 좋아요. 그때 무엇을 알게 되었나요?</span><span class="ok">✓ 답함</span></button>
+  <div class="qa"><textarea rows="4" placeholder="여기에 생각을 써 주세요. 한국어로 써도 좋아요."></textarea>
+   <div class="btns"><button type="button" class="b-other">다른 질문 답하기</button><button type="button" class="b-send">제출하기</button></div></div>
+ </div><div class="qq" data-i="3" style="--c:var(--aqua)">
+  <button class="qh" type="button"><span class="n">3</span><span class="qt">사진을 올리지 않았거나 고치지 않고 넘어간 적이 있다면, 왜 그랬나요?</span><span class="ok">✓ 답함</span></button>
+  <div class="qa"><textarea rows="4" placeholder="여기에 생각을 써 주세요. 한국어로 써도 좋아요."></textarea>
+   <div class="btns"><button type="button" class="b-other">다른 질문 답하기</button><button type="button" class="b-send">제출하기</button></div></div>
+ </div><div class="qq" data-i="4" style="--c:var(--violet)">
+  <button class="qh" type="button"><span class="n">4</span><span class="qt">다음 쓰기에서 나는 무엇을 다르게 해 보고 싶나요? 선생님이나 AI 피드백에 바라는 점도 좋아요.</span><span class="ok">✓ 답함</span></button>
+  <div class="qa"><textarea rows="4" placeholder="여기에 생각을 써 주세요. 한국어로 써도 좋아요."></textarea>
+   <div class="btns"><button type="button" class="b-other">다른 질문 답하기</button><button type="button" class="b-send">제출하기</button></div></div>
+ </div></div>
+<div id="who" class="who" hidden>
+  <b>누가 썼는지 선생님만 볼 수 있게 적어 주세요</b>
+  <div class="wrow"><select id="w-cls"><option value="">반</option><option value="2-1">2-1반</option><option value="2-2">2-2반</option><option value="2-3">2-3반</option><option value="2-4">2-4반</option><option value="2-5">2-5반</option><option value="2-6">2-6반</option><option value="2-7">2-7반</option><option value="2-8">2-8반</option></select>
+  <input id="w-no" inputmode="numeric" placeholder="번호" maxlength="2">
+  <input id="w-name" placeholder="이름" maxlength="10"></div>
+  <div class="wsum" id="w-sum"></div>
+  <div class="btns"><button type="button" id="w-back" class="b-other">더 쓰러 가기</button><button type="button" id="w-go" class="b-send">이대로 제출하기</button></div>
+  <div id="w-msg" class="wmsg"></div>
+ </div>
+ <div id="thanks" class="thanks" hidden><span>💌</span><b>잘 받았어요, 고마워요!</b><p>선생님이 모두 읽고 다음 수업에 반영할게요. 고치고 싶으면 다시 써서 제출하면 새 답으로 바뀌어요.</p><button type="button" id="t-more" class="b-other">다른 질문도 답하기</button></div>
+<p class="fn">①, ③, ④, ⑤는 연습 세 번과 실전을 모두 한 친구들의 글을 셌어요. 이름은 쓰지 않았고, 학년 전체 숫자만 보여 줘요.</p>
+</section>
+
+</div><script>
+const API_URL="https://script.google.com/macros/s/AKfycbxXeKXVs5kwnxc4vORxNBBcq0HDJBMYLdifwKd95yqi1o_V9vYSX90t9S1Un5W-Lx128w/exec", ST='wrf', ST_NAME='쓰기 돌아보기';
+const $=s=>document.querySelector(s), cards=[...document.querySelectorAll('.qq')];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let drafts=store.get('wrf-drafts',{});
+function devId(){try{let d=localStorage.getItem('u78-dev');if(!d){d=Math.random().toString(36).slice(2,8);localStorage.setItem('u78-dev',d)}return d}catch(e){return ''}}
+function mark(){cards.forEach(c=>c.classList.toggle('done',!!(drafts[c.dataset.i]||'').trim()))}
+function closeAll(){cards.forEach(c=>c.classList.remove('open'))}
+function save(c){drafts[c.dataset.i]=c.querySelector('textarea').value;store.set('wrf-drafts',drafts);mark()}
+function open(c){closeAll();$('#who').hidden=true;$('#thanks').hidden=true;c.classList.add('open');const t=c.querySelector('textarea');t.value=drafts[c.dataset.i]||'';setTimeout(()=>{c.scrollIntoView({behavior:'smooth',block:'center'});t.focus()},50)}
+cards.forEach(c=>{
+  c.querySelector('.qh').onclick=()=>c.classList.contains('open')?(save(c),c.classList.remove('open')):open(c);
+  c.querySelector('textarea').oninput=()=>save(c);
+  c.querySelector('.b-other').onclick=()=>{save(c);c.classList.remove('open');const nx=cards.find(x=>!(drafts[x.dataset.i]||'').trim());(nx||cards[0]).scrollIntoView({behavior:'smooth',block:'center'});if(nx)nx.querySelector('.qh').focus()};
+  c.querySelector('.b-send').onclick=()=>{save(c);showWho()};
+});
+function answered(){return cards.filter(c=>(drafts[c.dataset.i]||'').trim())}
+function showWho(){
+  const a=answered(); if(!a.length){alert('먼저 한 질문 이상 답을 써 주세요.');return}
+  closeAll(); const me=store.get('u78-me',null)||store.get('wrf-me',null);
+  if(me){$('#w-cls').value=me.cls||'';$('#w-no').value=me.no||'';$('#w-name').value=me.name||''}
+  $('#w-sum').textContent='답한 질문: '+a.map(c=>c.dataset.i+'번').join(', ')+' ('+a.length+'개)';
+  $('#w-msg').textContent='';$('#who').hidden=false;$('#who').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('#w-back').onclick=()=>{$('#who').hidden=true;const nx=cards.find(x=>!(drafts[x.dataset.i]||'').trim());if(nx)open(nx);else cards[0].scrollIntoView({behavior:'smooth',block:'center'})};
+$('#t-more').onclick=()=>{$('#thanks').hidden=true;const nx=cards.find(x=>!(drafts[x.dataset.i]||'').trim())||cards[0];open(nx)};
+$('#w-go').onclick=async()=>{
+  const cls=$('#w-cls').value, no=String(+$('#w-no').value||''), name=$('#w-name').value.trim(), msg=$('#w-msg'), b=$('#w-go');
+  if(!cls||!no||+no<1||+no>40||!name){msg.textContent='반, 번호, 이름을 모두 적어 주세요.';return}
+  const answers=answered().map(c=>({i:+c.dataset.i,q:c.querySelector('.qt').textContent,a:drafts[c.dataset.i].trim()}));
+  b.disabled=true;b.textContent='보내는 중...';msg.textContent='';
+  try{
+    const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({fn:'submit',args:[{cls,no,name,st:ST,stName:ST_NAME,answers,dev:devId()}]}),redirect:'follow'});
+    if(!r.ok)throw new Error('HTTP '+r.status); const d=await r.json(); if(d.error)throw new Error(d.error);
+    store.set('wrf-me',{cls,no,name}); store.set('wrf-sent',Date.now());
+    $('#who').hidden=true;$('#thanks').hidden=false;$('#thanks').scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(e){msg.textContent='보내지 못했어요. 인터넷을 확인하고 다시 눌러 주세요. ('+e.message+')'}
+  finally{b.disabled=false;b.textContent='이대로 제출하기'}
+};
+mark();
+</script></body></html>
